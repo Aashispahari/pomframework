@@ -8,8 +8,8 @@ class Dropdown:
         self.dropdown = (By.XPATH,"//*[@id='header_container']/div[2]/div/span/select")
         
 
-    def az(self):
-        self.driver.find_element(*self.dropdown).click()
-        self.select = Select(self.dropdown)
-        self.select.select_by_value("az")
+    def highlow(self):
+        dropdown_element = self.driver.find_element(*self.dropdown)
+        select = Select(dropdown_element)
+        select.select_by_value("hilo")
         time.sleep(2)

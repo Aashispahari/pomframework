@@ -6,5 +6,6 @@ def test_dropdown(driver):
     login =Logintest(driver)
     dropdown = Dropdown(driver)
     login.login_detail("https://www.saucedemo.com/","standard_user","secret_sauce")
-    dropdown.az()
+    time.sleep(2)
+    dropdown.highlow()
     time.sleep(2)

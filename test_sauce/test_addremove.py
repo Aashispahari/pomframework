@@ -1,13 +1,16 @@
 from class_sauce.add_removeitem import Addremove
 from class_sauce.practice_class_login import Logintest
 import time
-
+from class_sauce.drop_down import Dropdown
 
 def test_addremove(driver):
     login = Logintest(driver)
     login.login_detail("https://www.saucedemo.com/","standard_user","secret_sauce")
     # assert "inventory" in driver.current_url,"Redirection failed"
     # print("Redirection failed")
+    time.sleep(2)
+    dropdown = Dropdown(driver)
+    dropdown.highlow()
     items = Addremove(driver)
     items.back_pack()
     time.sleep(2)
@@ -18,5 +21,4 @@ def test_addremove(driver):
     items.remove_bag()
     time.sleep(2)
     # items.remove_light()
-    time.sleep(2)
-    
+   
