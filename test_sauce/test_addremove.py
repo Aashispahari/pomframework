@@ -6,11 +6,13 @@ from class_sauce.drop_down import Dropdown
 def test_addremove(driver):
     login = Logintest(driver)
     login.login_detail("https://www.saucedemo.com/","standard_user","secret_sauce")
-    # assert "inventory" in driver.current_url,"Redirection failed"
-    # print("Redirection failed")
+    
+    assert "inventory" in driver.current_url,"Redirection failed"
+    print("Redirection successful")
     time.sleep(2)
     dropdown = Dropdown(driver)
     dropdown.highlow()
+    print("High to low filter applied")
     items = Addremove(driver)
     items.back_pack()
     time.sleep(2)

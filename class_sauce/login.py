@@ -24,6 +24,7 @@ class Loginpage:
 
     def click_login(self):
         self.driver.find_element(*self.login_button).click()
+        # print("Redirection successful")
 
     
 
