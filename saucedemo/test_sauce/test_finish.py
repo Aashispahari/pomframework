@@ -7,10 +7,13 @@ from class_sauce.checkout_details import Details
 from class_sauce.checkout_overview import Overview
 from class_sauce.back_home import Backhome
 import time
+import os
+USERNAME = os.getenv("USERNAME")
+PASSWORD = os.getenv("PASSWORD")
 
 def test_finish(driver):
     login = Logintest(driver)
-    login.login_detail("https://www.saucedemo.com/","standard_user","secret_sauce")
+    login.login_detail("https://www.saucedemo.com/", USERNAME, PASSWORD)
     dropdown = Dropdown(driver)
     dropdown.highlow()
     item = Addremove(driver)
