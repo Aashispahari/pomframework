@@ -7,13 +7,21 @@ from class_sauce.checkout_details import Details
 from class_sauce.checkout_overview import Overview
 from class_sauce.back_home import Backhome
 import time
-import os
-USERNAME = os.getenv("USERNAME")
-PASSWORD = os.getenv("PASSWORD")
+from class_sauce.menu_bar import Menubar
+from dotenv import dotenv_values
+
+config =dotenv_values()
+USERNAME = config["USERNAME"]
+PASSWORD = config["PASSWORD"]
+URL = config["URL"]
+
+# import os
+# USERNAME = os.getenv("USERNAME")
+# PASSWORD = os.getenv("PASSWORD")
 
 def test_finish(driver):
     login = Logintest(driver)
-    login.login_detail("https://www.saucedemo.com/", USERNAME, PASSWORD)
+    login.login_detail(URL, USERNAME, PASSWORD)
     dropdown = Dropdown(driver)
     dropdown.highlow()
     item = Addremove(driver)
@@ -21,7 +29,7 @@ def test_finish(driver):
     item.bike_light()
     item.onsie_item()
     item.jakcet()
-    item.remove_light()
+    # item.remove_light()
     cart = Cart(driver)
     cart.to_cart()
     checkout = Checkout(driver)
@@ -35,6 +43,25 @@ def test_finish(driver):
     time.sleep(2)
     finishpage = Backhome(driver)
     finishpage.to_backhome()
+    menubar =Menubar(driver)
+    menubar.menu_bar()
+    time.sleep(2)
+    menubar.catalog()
+    time.sleep(2)
+    menubar.catalog_slider()
+    time.sleep(2)
+    menubar.menu_bar()
+    time.sleep(2)
+    menubar.catalog()
+    menubar.catalog_spinner()
+    time.sleep(2)
+    menubar.menu_bar()
+    # menubar.all_item()
+    # menubar.menu_bar()
+    time.sleep(2)
+    menubar.log_out()
+    
+
     time.sleep(2)
 
 

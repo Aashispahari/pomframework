@@ -14,27 +14,27 @@ class Addremove:
 
     def back_pack(self):
         self.driver.find_element(*self.backpack).click()
-        time.sleep(2)
+        # time.sleep(2)
 
     def bike_light(self):
         self.driver.find_element(*self.bikelight).click()
-        time.sleep(2)
+        # time.sleep(2)
 
     def t_shirt(self):
         self.driver.find_element(*self.tshirt).click()
-        time.sleep(2)
+        # time.sleep(2)
 
     def jakcet(self):
         self.driver.find_element(*self.jacket).click()
-        time.sleep(2)
+        # time.sleep(2)
 
     def onsie_item(self):
         self.driver.find_element(*self.onsie).click()
-        time.sleep(2)
+        # time.sleep(2)
 
     def remove_bag(self):
         self.driver.find_element(*self.removebag).click()
-        time.sleep(2)
+        # time.sleep(2)
 
     def remove_light(self):
         self.driver.find_element(*self.removelight).click()
